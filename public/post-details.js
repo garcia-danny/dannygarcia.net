@@ -42,7 +42,12 @@ updateScrollProgress();
 /** Attaches links to headings in the document,
  *  allowing sharing of sections easily */
 function addHeadingLinks() {
-  const headings = Array.from(document.querySelectorAll("h2, h3, h4, h5, h6"));
+  // Only headings inside the post itself (not related posts or comments)
+  const headings = Array.from(
+    document.querySelectorAll(
+      "#article h2[id], #article h3[id], #article h4[id], #article h5[id], #article h6[id]"
+    )
+  );
   for (const heading of headings) {
     heading.classList.add("group");
     const link = document.createElement("a");
