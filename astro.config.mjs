@@ -134,8 +134,13 @@ export default defineConfig({
         ],
       },
       workbox: {
-        navigateFallback: "/404",
-        globPatterns: ["**/*.{css,js,html,svg,png,jpg,jpeg,gif,webp,woff,woff2,ttf,eot,ico}"],
+        // Don't answer every unknown URL with the 404 page: that would break
+        // the redirects in vercel.json (e.g. /blog/... and /page/...).
+        navigateFallback: null,
+        // Pre-download the pages and the files they need so the site works offline.
+        // Photos and post images are cached as they're viewed (see below) instead,
+        // so visitors don't download every image on their first visit.
+        globPatterns: ["**/*.{css,js,html,svg,woff,woff2,ico}", "icon-*.png", "apple-touch-icon.png"],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
@@ -165,9 +170,9 @@ export default defineConfig({
         ],
       },
       devOptions: {
-        enabled: true,
-        suppressWarnings: true,
-        navigateFallbackAllowlist: [/^\//],
+        // The service worker only runs on the built site (see Layout.astro),
+        // so `npm run dev` always shows your latest changes.
+        enabled: false,
       },
       experimental: {
         directoryAndTrailingSlashHandler: true,
@@ -181,6 +186,11 @@ export default defineConfig({
       },
     },
     plugins: [tailwindcss()],
+    build: {
+      // Never inline scripts or styles into the HTML: every script becomes its own
+      // file, so the Content-Security-Policy in vercel.json can block inline scripts.
+      assetsInlineLimit: 0,
+    },
     optimizeDeps: {
       exclude: ["@resvg/resvg-js"],
     },

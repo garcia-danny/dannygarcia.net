@@ -25,6 +25,13 @@ interface Site {
     url: string;
   };
   dynamicOgImage: boolean;
+  comments: {
+    repo: string;
+    repoId: string;
+    category: string;
+    categoryId: string;
+  };
+  relatedPosts: number;
   lang: string;
   timezone: string;
 }
@@ -46,9 +53,19 @@ export const SITE: Site = {
   editPost: {
     enabled: true,
     text: "Edit on GitHub",
-    url: "https://github.com/garcia-danny/blog.dannygarcia.net/edit/main/",
+    url: "https://github.com/garcia-danny/dannygarcia.net/edit/main/",
   },
   dynamicOgImage: true,
+  // Giscus comments (https://giscus.app), stored in this repo's GitHub Discussions.
+  // Comments appear on posts once repoId and categoryId are filled in.
+  comments: {
+    repo: "garcia-danny/dannygarcia.net",
+    repoId: "",
+    category: "Announcements",
+    categoryId: "",
+  },
+  // How many related posts to show at the bottom of each post (0 to hide)
+  relatedPosts: 3,
   lang: "en",
   timezone: "America/Los_Angeles",
 };

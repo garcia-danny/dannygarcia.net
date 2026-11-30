@@ -4,6 +4,23 @@ All notable website architecture changes to this project will be documented in t
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [2026-11-30]
+
+### Added
+- Related posts at the bottom of each post, ranked by shared tags (falls back to recent posts); set `SITE.relatedPosts` in `src/consts.ts`
+- Giscus comments on posts, stored in GitHub Discussions; appear once `SITE.comments.repoId` and `categoryId` are filled in
+- `/.well-known/security.txt` (RFC 9116) with a security contact; renew its `Expires` date every year
+- Service worker registration, so the site is installable and works offline
+
+### Changed
+- Tightened security headers in `vercel.json`: no `'unsafe-inline'`/`'unsafe-eval'` for scripts, added HSTS `includeSubDomains`, `Permissions-Policy`, `base-uri`, `form-action` and `upgrade-insecure-requests`; removed unused Twitter/Vimeo sources; `X-XSS-Protection` set to `0`
+- Inline scripts moved to files (`public/plausible-init.js`, `public/post-details.js`, `public/giscus.js`) and Astro no longer inlines small scripts (`vite.build.assetsInlineLimit: 0`)
+- Service worker no longer pre-downloads every image, and no longer answers unknown URLs with the 404 page (which would have broken redirects)
+- "Edit on GitHub" and footer links point to the renamed `garcia-danny/dannygarcia.net` repo
+
+### Removed
+- `public/img-danny-about.jpeg` (replaced by `img-danny-about-2.jpeg`)
+
 ## [2026-11-21]
 
 ### Fixed

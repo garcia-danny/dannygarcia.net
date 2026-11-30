@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Card from "@/components/Card.astro";
+import { SITE } from "@/config";
+import { slugifyStr } from "@/utils/slugify";
+
+export interface Props {
+  post: CollectionEntry<"blog">;
+  /** All published posts, newest first */
+  posts: CollectionEntry<"blog">[];
+}
+
+const { post, posts } = Astro.props;
+const limit = SITE.relatedPosts;
+
+const currentTags = new Set(post.data.tags.map((tag) => slugifyStr(tag)));
+const candidates = posts.filter((p) => p.id !== post.id && !p.data.unlisted);
+
+// Rank other posts by how many tags they share with this one (ties: newest first).
+const scored = candidates
+  .map((p, index) => ({
+    post: p,
+    index,
+    shared: p.data.tags.filter((tag) => currentTags.has(slugifyStr(tag))).length,
+  }))
+  .filter(({ shared }) => shared > 0)
+  .sort((a, b) => b.shared - a.shared || a.index - b.index)
+  .map(({ post }) => post);
+
+// If too few posts share a tag, fill the rest with the most recent posts.
+const related = [...scored, ...candidates.filter((p) => !scored.includes(p))].slice(0, limit);
+const heading = scored.length > 0 ? "Related Posts" : "More Posts";
+---
+
+{
+  limit > 0 && related.length > 0 && (
+    <section class="mt-10" data-pagefind-ignore aria-labelledby="related-heading">
+      <h2 id="related-heading" class="text-xl font-semibold">
+        {heading}
+      </h2>
+      <ul>
+        {related.map((p) => (
+          <Card {...p} variant="h3" showImage={false} />
+        ))}
+      </ul>
+    </section>
+  )
+}
