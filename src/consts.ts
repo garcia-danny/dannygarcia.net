@@ -60,9 +60,9 @@ export const SITE: Site = {
   // Comments appear on posts once repoId and categoryId are filled in.
   comments: {
     repo: "garcia-danny/dannygarcia.net",
-    repoId: "",
+    repoId: "R_kgDOQo3LHw",
     category: "Announcements",
-    categoryId: "",
+    categoryId: "DIC_kwDOQo3LH84DMVXX",
   },
   // How many related posts to show at the bottom of each post (0 to hide)
   relatedPosts: 3,
