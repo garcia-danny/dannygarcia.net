@@ -112,20 +112,11 @@ const socialImageURL = new URL(ogImage, Astro.url);
     <script is:inline src="/toggle-theme.js"></script>
 
     <!-- Privacy-friendly analytics by Plausible (loaded once, tracks every page) -->
+    <script is:inline src="/plausible-init.js"></script>
     <script is:inline async src="https://plausible.io/js/pa-NLgQx3pt4dmu0EcwFO5XV.js"></script>
-    <script is:inline>
-      window.plausible =
-        window.plausible ||
-        function () {
-          (plausible.q = plausible.q || []).push(arguments);
-        };
-      plausible.init =
-        plausible.init ||
-        function (i) {
-          plausible.o = i || {};
-        };
-      plausible.init();
-    </script>
+
+    <!-- Service worker: makes the site installable and readable offline (production builds only) -->
+    {import.meta.env.PROD && <script is:inline src="/registerSW.js"></script>}
   </head>
   <body>
     <slot />

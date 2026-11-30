@@ -81,7 +81,17 @@ npm run preview
 
    - Modify the appropriate layout files in `/src/layouts/`
 
-5. **Images**:
+5. **Yearly upkeep**:
+
+   - Update the `Expires` date in `/public/.well-known/security.txt` before it passes (keep it under a year ahead)
+
+6. **Security headers**:
+
+   - Headers, including the Content-Security-Policy, live in `vercel.json`
+   - Inline `<script>` blocks are blocked by the CSP: put scripts in a file under `/public/` or use a normal Astro `<script>` (bundled to a file)
+   - Adding a third-party script, embed or iframe means adding its domain to the CSP
+
+7. **Images**:
 
    - Blog post images live in `/public/assets/img/YEAR/POST-NAME/`
    - Resize photos before committing; large originals slow the site down

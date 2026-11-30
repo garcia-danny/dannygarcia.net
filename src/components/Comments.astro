@@ -1,0 +1,22 @@
+---
+import { SITE } from "@/config";
+
+const { repo, repoId, category, categoryId } = SITE.comments;
+const enabled = Boolean(repo && repoId && category && categoryId);
+---
+
+{
+  enabled && (
+    <section class="mt-10" data-pagefind-ignore aria-labelledby="comments-heading">
+      <h2 id="comments-heading" class="mb-4 text-xl font-semibold">Comments</h2>
+      <div
+        id="giscus-comments"
+        data-repo={repo}
+        data-repo-id={repoId}
+        data-category={category}
+        data-category-id={categoryId}
+      />
+      <script is:inline src="/giscus.js" data-astro-rerun></script>
+    </section>
+  )
+}

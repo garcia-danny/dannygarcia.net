@@ -1,0 +1,7 @@
+# Security contact for dannygarcia.net (RFC 9116, https://securitytxt.org)
+# Found a security issue on this site? Please email me and I'll get back to you.
+
+Contact: mailto:inquiries@dannygarcia.net
+Expires: 2027-11-30T08:00:00.000Z
+Preferred-Languages: en
+Canonical: https://dannygarcia.net/.well-known/security.txt
