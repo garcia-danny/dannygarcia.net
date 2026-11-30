@@ -141,6 +141,9 @@ export default defineConfig({
         // Photos and post images are cached as they're viewed (see below) instead,
         // so visitors don't download every image on their first visit.
         globPatterns: ["**/*.{css,js,html,svg,woff,woff2,ico}", "icon-*.png", "apple-touch-icon.png"],
+        // The 404 page is served with a 404 status, which would make the
+        // service worker's install fail, so it isn't saved for offline use.
+        globIgnores: ["404.html"],
         runtimeCaching: [
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
